@@ -2,3 +2,5 @@
     autoCommit = true
     autoPush = false
     
+[hooks.init.post]
+command = 'echo "Инициализация chezmoi завершена" && fish -c install-all'
