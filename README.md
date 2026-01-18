@@ -1,5 +1,6 @@
 # my_configs
 
+sh -fsL "$(curl -fsL https://raw.githubusercontent.com/.../script.sh)"
 
 
 ## Getting started
