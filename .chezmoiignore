@@ -1,5 +1,3 @@
 README.md
 install_chezmoi.sh
-.config/fish/completions/fisher.fish
-
-
+dot_config/private_fish/completions/fisher.fish
