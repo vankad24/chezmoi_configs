@@ -1,0 +1,14 @@
+[Desktop Entry]
+DefaultProfile=Vanka.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+ShowWindowTitleOnTitleBar=true
+
+[MainWindow]
+MenuBar=Enabled
+
+[UiSettings]
+ColorScheme=BreezeDark
