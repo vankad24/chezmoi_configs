@@ -7,10 +7,10 @@ chezmoi add ~/.config/fish/config.fish
 chezmoi add ~/.config/fish/myfiles/
 
 chezmoi add ~/.config/fish/completions/
-chezmoi forget ~/.config/fish/completions/fisher.fish
+chezmoi forget --force ~/.config/fish/completions/fisher.fish
 
 chezmoi add ~/.config/fish/functions/
-chezmoi forget ~/.config/fish/functions/fisher.fish
+chezmoi forget --force ~/.config/fish/functions/fisher.fish
 
 # Настройки KDE
 # Темы, курсоры и оформление лучше переносить вручную. Они сохраняются в файл
