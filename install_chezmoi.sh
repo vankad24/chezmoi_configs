@@ -1,5 +1,7 @@
 #!/bin/bash
 
+echo Начинаю установку chezmoi
+
 if command -v apt >/dev/null; then
 
     sudo apt update
@@ -18,6 +20,6 @@ else
     PM=unknown
 fi
 
-
+echo Устанавливаю конфиги с gitlab
 chezmoi init --apply https://gitlab.com/Molo4ko24/my_configs.git
 
