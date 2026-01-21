@@ -1,0 +1,8 @@
+[Applications][org.manjaro.pamac.manager]
+Seen=true
+
+[Applications][yandex-browser]
+Seen=true
+
+[Notifications]
+PopupTimeout=10000
