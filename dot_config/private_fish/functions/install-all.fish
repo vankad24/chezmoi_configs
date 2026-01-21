@@ -1,6 +1,8 @@
 function install-all -d "Install all packages"
     echo "Fish install-all: начинаю полную настройку"
 
+    mkdir -p ~/programs ~/projects
+
     _confirm_run "Настроить fish?" "setup-fish"
 
     _confirm_run "Выбрать пакетный менеджер?" "set-package-manager-var"
