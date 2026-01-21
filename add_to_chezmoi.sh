@@ -12,7 +12,53 @@ chezmoi forget ~/.config/fish/completions/fisher.fish
 chezmoi add ~/.config/fish/functions/
 chezmoi forget ~/.config/fish/functions/fisher.fish
 
+# Настройки KDE
+# Темы, курсоры и оформление лучше переносить вручную. Они сохраняются в файл
+# ~/.config/kdeglobals
+# Его лучше не переносить, может сломаться.
+# plasma-org.kde.plasma.desktop-appletsrc тоже не переносить.
 
+# Сочетания клавиш
+chezmoi add ~/.config/kglobalshortcutsrc
+chezmoi add ~/.local/share/kxmlgui5/konsole/konsoleui.rc
+chezmoi add ~/.local/share/kxmlgui5/konsole/sessionui.rc
+chezmoi add ~/.local/share/kxmlgui5/dolphin/dolphinui.rc
+
+# Спящий режим и питание
+chezmoi add ~/.config/powerdevilrc
+chezmoi add ~/.config/kscreenlockerrc
+
+# История недавних файлов
+chezmoi add ~/.config/kactivitymanagerd-pluginsrc
+
+# Звук
+chezmoi add ~/.config/plasmaparc
+
+# Уведомления
+chezmoi add ~/.config/plasmanotifyrc
+
+# Вирт. раб. столы, анимация дрожания, куб
+chezmoi add ~/.config/kwinrc
+
+# Индексация файлов
+chezmoi add ~/.config/baloofilerc
+chezmoi add ~/.config/krunnerrc
+
+# Внешний вид konsole
+chezmoi add ~/.config/konsolerc
+chezmoi add ~/.local/state/konsolestaterc
+
+# Dolphin
+chezmoi add ~/.config/dolphinrc
+
+# Системный монитор
+chezmoi add ~/.local/share/plasma-systemmonitor/
+# chezmoi add ~/.local/share/plasma-systemmonitor/overview.page
+# chezmoi add ~/.local/share/plasma-systemmonitor/applications.page
+# chezmoi add ~/.local/share/plasma-systemmonitor/processes.page
+
+# Нижний bar на рабочем столе
+chezmoi add ~/.config/plasmashellrc
 
 cd $(chezmoi source-path)
 git add .
