@@ -6,6 +6,8 @@ switch-to-activity-764b4406-a8cd-4fca-bf0c-047d2f03199d=none,none,Switch to acti
 switch-to-activity-b6da4b56-6552-47dd-90f9-817f9e249579=none,none,Switch to activity "Начальная комната"
 
 [KDE Keyboard Layout Switcher]
+Switch keyboard layout to Английская (США)=none,none,Сменить раскладку клавиатуры на Английская (США)
+Switch keyboard layout to Русская=none,none,Сменить раскладку клавиатуры на Русская
 Switch to Last-Used Keyboard Layout=Meta+Alt+L,Meta+Alt+L,Выбрать последнюю использованную раскладку клавиатуры
 Switch to Next Keyboard Layout=Meta+Space,Meta+Alt+K,Выбрать следующую раскладку клавиатуры
 _k_friendly_name=Переключение раскладки клавиатуры
