@@ -9,11 +9,10 @@ function install-default-packages -d "Install my favorite packages"
             # добавление репозиториев
             #todo fastfetch
 
-            sudo apt update && sudo apt full-upgrade -y
+            sudo apt update && sudo apt full-upgrade
             sudo apt install build-essential net-tools software-properties-common -y
-            sudo add-apt-repository -y ppa:fish-shell/release-4
-            sudo apt install curl git micro tmux docker.io fish htop ncdu python3-pip python3-venv python3-dev pipx lm-sensors sysbench openssh-server sshpass -y
-            sudo apt install libxcb-cursor0 libxcb-xinerama0 libnss-resolve -y #amnezia
+            sudo add-apt-repository ppa:fish-shell/release-4
+            sudo apt install git micro tmux docker.io fish htop ncdu python3-pip python3-venv python3-dev pipx lm-sensors sysbench openssh-server sshpass -y
 
         case pacman
             sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && rm -rf yay

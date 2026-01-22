@@ -7,6 +7,5 @@ function install-github-packages -d "Install my favorite packages from github re
 #     install-release get https://github.com/fastfetch-cli/fastfetch
     echo "В разработке :)"
 
-
 end
 
