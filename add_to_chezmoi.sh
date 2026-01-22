@@ -57,6 +57,9 @@ chezmoi add ~/.local/share/plasma-systemmonitor/
 # chezmoi add ~/.local/share/plasma-systemmonitor/applications.page
 # chezmoi add ~/.local/share/plasma-systemmonitor/processes.page
 
+# Spectacle (скриншоты)
+chezmoi add ~/.config/spectaclerc
+
 # Нижний bar на рабочем столе
 chezmoi add ~/.config/plasmashellrc
 
