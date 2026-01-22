@@ -1,5 +1,9 @@
 #!/bin/bash
 
+cd $(chezmoi source-path)
+git add .
+git commit -m "Auto add files"
+
 
 #fish
 chezmoi add ~/.config/fish/config.fish
