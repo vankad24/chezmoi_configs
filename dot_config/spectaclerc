@@ -1,0 +1,15 @@
+[Annotations]
+annotationToolType=9
+
+[General]
+rememberSelectionRect=Never
+
+[GuiConfig]
+quitAfterSaveCopyExport=true
+
+[ImageSave]
+lastImageSaveLocation=file:///home/vanka/Изображения/Снимки экрана/Снимок экрана_20260118_184105.png
+translatedScreenshotsFolder=Снимки экрана
+
+[VideoSave]
+translatedScreencastsFolder=Записи экрана
