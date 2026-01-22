@@ -27,14 +27,14 @@ mute=Volume Mute,Volume Mute,Выключить звук
 
 [ksmserver]
 Halt Without Confirmation=none,,Выключить компьютер без подтверждения
-Lock Session=Meta+L\tScreensaver,Meta+L\tScreensaver,Lock Session
+Lock Session=Meta+L\tScreensaver,Meta+L\tScreensaver,Заблокировать сеанс
 Log Out=Ctrl+Alt+Del,Ctrl+Alt+Del,Показать экран выхода
 Log Out Without Confirmation=none,,Завершить сеанс без подтверждения
 LogOut=none,,Завершить сеанс
 Reboot=none,,Перезагрузить компьютер
 Reboot Without Confirmation=none,,Перезагрузить компьютер без подтверждения
 Shut Down=none,,Выключить компьютер
-_k_friendly_name=Session Management
+_k_friendly_name=Управление сеансами
 
 [kwin]
 Activate Window Demanding Attention=Meta+Ctrl+A,Meta+Ctrl+A,Активировать окно\\, требующее внимания
@@ -242,7 +242,7 @@ activate task manager entry 6=Meta+6,Meta+6,Открыть 6-ю кнопку н�
 activate task manager entry 7=Meta+7,Meta+7,Открыть 7-ю кнопку на панели задач
 activate task manager entry 8=Meta+8,Meta+8,Открыть 8-ю кнопку на панели задач
 activate task manager entry 9=Meta+9,Meta+9,Открыть 9-ю кнопку на панели задач
-activate widget 32=,none,Сделать виджет «Меню запуска приложений» активным
+activate widget 32=none,none,Сделать виджет «Меню запуска приложений» активным
 activate widget 63=none,none,Activate Application Launcher Widget
 clear-history=none,,Очистить журнал буфера обмена
 clipboard_action=Meta+Ctrl+X,Meta+Ctrl+X,Всплывающее меню автоматических действий
@@ -269,7 +269,9 @@ _launch=Ctrl+Shift+Esc\tMeta+Esc
 
 [services][org.kde.spectacle.desktop]
 CurrentMonitorScreenShot=Print
+OpenWithoutScreenshot=
 RecordRegion=Meta+Shift+R
+WindowUnderCursorScreenShot=Alt+Print
 _launch=Meta+Shift+S
 
 [services][systemsettings.desktop]
