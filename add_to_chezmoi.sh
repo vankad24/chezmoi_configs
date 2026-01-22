@@ -67,6 +67,11 @@ chezmoi add ~/.config/spectaclerc
 # Нижний bar на рабочем столе
 chezmoi add ~/.config/plasmashellrc
 
+# Раскладки клавиатуры
+chezmoi add ~/.config/kxkbrc
+
+chezmoi add ~/.config/plasma-localerc
+
 cd $(chezmoi source-path)
 git add .
 git commit -m "Auto add files"
