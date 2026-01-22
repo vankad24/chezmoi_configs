@@ -13,6 +13,8 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
     #             sudo snap install snap-store
             end
 
+            sudo apt install steam-devices -y
+
             curl -s https://repo.waydro.id | sudo bash
             sudo apt install pulseeffects waydroid -y
 
