@@ -7,8 +7,6 @@ function install-all -d "Install all packages"
 
     _confirm_run "Выбрать пакетный менеджер?" "set-package-manager-var"
 
-    _confirm_run "Обновить пакеты?" "upgrade"
-
     _confirm_run "Установить избранные пакеты?" "install-default-packages"
 
     _confirm_run "Установить избранные пакеты c GitHub releases?" "install-github-packages"

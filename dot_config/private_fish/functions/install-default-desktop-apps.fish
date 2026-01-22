@@ -1,17 +1,20 @@
 function install-default-desktop-apps -d "Install my favorite desktop apps"
+    echo Если установлен Discover, зайдите в его настройки и установите Flatpak backend, snap
+    _confirm_run "Продолжить?" ""
     switch $PACKAGE_MANAGER
         case apt
             # for ubuntu kde
             if not type -q flatpak
-                sudo apt install kde-config-flatpak
+                sudo apt install kde-config-flatpak -y
             end
             if not type -q snap
-                sudo apt install snapd
+                sudo apt install snapd -y
                 sudo ln -s /var/lib/snapd/snap /snap
     #             sudo snap install snap-store
             end
 
-            sudo apt install pulseeffects sublime-text waydroid -y
+            curl -s https://repo.waydro.id | sudo bash
+            sudo apt install pulseeffects waydroid -y
 
         case pacman
             if not type -q flatpak
@@ -37,7 +40,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 #     rm flatpak.ru.gpg*
 #     flatpak remote-modify --prio 100 flatpak-ru
 
-    flatpak install flathub com.github.tchx84.Flatseal \
+    flatpak install flathub -y --or-update com.github.tchx84.Flatseal \
                 io.github.giantpinkrobots.flatsweep \
                 com.heroicgameslauncher.hgl \
                 com.valvesoftware.Steam \
