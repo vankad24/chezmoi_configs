@@ -136,7 +136,10 @@
   <Action name="toggle_filter" priority="0"/>
   <Action name="file_new" shortcut="; "/>
   <Action name="open_terminal" shortcut="; "/>
-  <Action name="open_terminal_here" shortcut="Shift+F4"/>
+  <Action name="open_terminal_here" shortcut="Shift+F6"/>
   <Action name="create_file" shortcut="Ctrl+N"/>
+  <Action name="move_to_inactive_split_view" shortcut="; "/>
+  <Action name="editable_location" shortcut="F4; "/>
+  <Action name="show_terminal_panel" shortcut="F6"/>
  </ActionProperties>
 </gui>

@@ -86,7 +86,7 @@
   <Action name="hamburger_menu"/>
  </ToolBar>
  <ActionProperties scheme="Default">
-  <Action name="open-browser" shortcut="F4"/>
+  <Action name="open-browser" shortcut="F6"/>
   <Action name="hamburger_menu" shortcut="Shift+F10; "/>
  </ActionProperties>
 </gui>
