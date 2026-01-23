@@ -36,6 +36,10 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+    # Включить доступ к курсорам
+    flatpak override --user --filesystem=~/.icons:ro
+    flatpak override --user --filesystem=~/.local/share/icons:ro
+
 #     flatpak remote-ls flatpak-ru
 #     wget https://cdn.flatpak.ru/repo/main/flatpak.ru.gpg
 #     flatpak remote-add --system --gpg-import=flatpak.ru.gpg flatpak-ru https://cdn.flatpak.ru/repo/main
