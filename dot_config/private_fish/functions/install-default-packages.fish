@@ -24,8 +24,8 @@ function install-default-packages -d "Install my favorite packages"
             return 1
     end
 
-    set -Ux VISUAL mirco
-    set -Ux EDITOR mirco
+    set -Ux VISUAL micro
+    set -Ux EDITOR micro
 
     git config --global user.name "Molo4ko"
     git config --global user.email vankad24@mail.ru
