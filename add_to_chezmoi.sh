@@ -52,6 +52,10 @@ chezmoi add ~/.config/krunnerrc
 chezmoi add ~/.config/konsolerc
 chezmoi add ~/.local/state/konsolestaterc
 
+# Профиши konsole
+chezmoi add ~/.local/share/konsole/MyBreath.colorscheme
+chezmoi add ~/.local/share/konsole/Vanka.profile
+
 # Dolphin
 chezmoi add ~/.config/dolphinrc
 
