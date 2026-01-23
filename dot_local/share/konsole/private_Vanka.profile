@@ -1,6 +1,6 @@
 [Appearance]
 ColorScheme=MyBreath
-Font=Hack Nerd Font Mono,11
+Font=Hack,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [General]
 Command=$SHELL
