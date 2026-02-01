@@ -76,6 +76,10 @@ chezmoi add ~/.config/kxkbrc
 
 chezmoi add ~/.config/plasma-localerc
 
+# Не сохранять открытые приложения при включении
+chezmoi add ~/.config/ksmserverrc
+
+
 cd $(chezmoi source-path)
 git add .
 git commit -m "Auto add files"
