@@ -15,6 +15,6 @@ function install-all -d "Install all packages"
 
 #     _confirm_run "Установить серверные утилиты?" "install-default-server-packages"
 
-    echo Настройка завершена.
+    echo Настройка завершена. Рекомендуется перезагрузить компьютер.
 end
 

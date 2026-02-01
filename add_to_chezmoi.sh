@@ -17,9 +17,8 @@ chezmoi add ~/.config/fish/functions/
 chezmoi forget --force ~/.config/fish/functions/fisher.fish
 
 # Настройки KDE
-# Темы, курсоры и оформление лучше переносить вручную. Они сохраняются в файл
-# ~/.config/kdeglobals
-# Его лучше не переносить, может сломаться.
+# Темы, курсоры и оформление лучше переносить вручную (копировать папки с темами). Настройки внешнего вида сохраняются в файл
+# ~/.config/kdeglobals Который лучше не переносить, может сломаться.
 # plasma-org.kde.plasma.desktop-appletsrc тоже не переносить.
 
 # Сочетания клавиш
@@ -52,7 +51,7 @@ chezmoi add ~/.config/krunnerrc
 chezmoi add ~/.config/konsolerc
 chezmoi add ~/.local/state/konsolestaterc
 
-# Профиши konsole (Breath.colorscheme скопировал из папки /usr/share/konsole/)
+# Профили konsole (Breath.colorscheme скопировал из папки /usr/share/konsole/)
 chezmoi add ~/.local/share/konsole/MyBreath.colorscheme
 chezmoi add ~/.local/share/konsole/Vanka.profile
 
@@ -76,7 +75,7 @@ chezmoi add ~/.config/kxkbrc
 
 chezmoi add ~/.config/plasma-localerc
 
-# Не сохранять открытые приложения при включении
+# Настройки сессий (Не сохранять открытые приложения при включении)
 chezmoi add ~/.config/ksmserverrc
 
 
