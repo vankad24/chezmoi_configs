@@ -2,3 +2,15 @@ README.md
 install_chezmoi.sh
 add_to_chezmoi.sh
 *.kate-swp
+
+{{- if (exec "which" "plasmashell" "")}}
+# KDE plasmashell не найден
+# Игнорируем конфиги KDE
+.local/*
+.config/*
+!.config/fish/
+
+{{- else}}
+# KDE plasmashell найден
+
+{{- end}}
