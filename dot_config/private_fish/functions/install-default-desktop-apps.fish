@@ -53,7 +53,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
                 com.usebottles.bottles \
                 com.obsproject.Studio \
                 io.github.shiftey.Desktop \
-                org.onlyoffice.desktopeditors \
+                com.wps.Office \
                 com.github.PintaProject.Pinta \
                 dev.lizardbyte.app.Sunshine \
                 com.moonlight_stream.Moonlight \
