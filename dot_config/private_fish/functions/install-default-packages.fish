@@ -18,7 +18,14 @@ function install-default-packages -d "Install my favorite packages"
             sudo pacman -Syu
             sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && rm -rf yay
             sudo pacman -S --needed tmux micro docker fish python-pip htop fastfetch python-pipx
-
+        case apk
+            sudo apk add --no-cache \
+                curl ca-certificates git micro tmux \
+                docker fish htop ncdu \
+                openjdk17 \
+                py3-pip py3-virtualenv python3-dev pipx \
+                lm_sensors sysbench \
+                openssh openssh-server sshpass
         case '*'
             _error_package_manager_var_not_set
             return 1
