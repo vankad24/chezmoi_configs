@@ -9,6 +9,8 @@ function installp -d "Install packages"
             sudo apt install $argv
         case pacman
             sudo pacman -Syu --needed $argv
+        case apk
+            sudo apk add $argv
         case '*'
             _error_package_manager_var_not_set
             return 1

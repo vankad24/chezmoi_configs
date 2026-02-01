@@ -16,6 +16,8 @@ elif command -v pacman >/dev/null; then
     sudo pacman -Syu --needed chezmoi fish curl
 elif command -v zypper >/dev/null; then
     PM=zypper
+elif command -v apk >/dev/null; then
+    sudo apk add chezmoi curl fish
 else
     PM=unknown
 fi

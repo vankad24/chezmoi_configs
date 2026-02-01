@@ -10,6 +10,8 @@ function set-package-manager-var -d "Set PACKAGE_MANAGER variable for using in '
         set auto_detect pacman
     else if command -v zypper >/dev/null
         set auto_detect zypper
+    else if command -v apk >/dev/null
+        set auto_detect apk
     else
         set auto_detect unknown
     end
@@ -18,7 +20,7 @@ function set-package-manager-var -d "Set PACKAGE_MANAGER variable for using in '
     set selected (_confirm_run "Установить пакетный менеджер как '$auto_detect'?" "echo $auto_detect")
 
     if test -z "$selected"
-        set selected (_ask_choice "Выберите пакетный менеджер" apt pacman)
+        set selected (_ask_choice "Выберите пакетный менеджер" apt dnf yum pacman zypper apk unknown)
         if test -z "$selected"
             echo "Cancelled."
             return 1
