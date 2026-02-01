@@ -7,11 +7,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
             if not type -q flatpak
                 sudo apt install kde-config-flatpak -y
             end
-            if not type -q snap
-                sudo apt install snapd -y
-                sudo ln -s /var/lib/snapd/snap /snap
-    #             sudo snap install snap-store
-            end
+#             if not type -q snap
+#                 sudo apt install snapd -y
+#                 sudo ln -s /var/lib/snapd/snap /snap
+#     #             sudo snap install snap-store
+#             end
 
             sudo apt install steam-devices -y
 
@@ -22,11 +22,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
             if not type -q flatpak
                 sudo pacman -S flatpak
             end
-            if not type -q snap
-                sudo pacman -S snapd
-                sudo systemctl enable --now snapd.socket
-                sudo ln -s /var/lib/snapd/snap /snap
-            end
+#             if not type -q snap
+#                 sudo pacman -S snapd
+#                 sudo systemctl enable --now snapd.socket
+#                 sudo ln -s /var/lib/snapd/snap /snap
+#             end
 
 
         case '*'
@@ -48,6 +48,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
     flatpak install flathub -y --or-update com.github.tchx84.Flatseal \
                 io.github.giantpinkrobots.flatsweep \
+                io.github.flattool.Warehouse \
                 com.heroicgameslauncher.hgl \
                 com.valvesoftware.Steam \
                 com.usebottles.bottles \
