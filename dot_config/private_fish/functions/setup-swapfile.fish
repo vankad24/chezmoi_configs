@@ -13,19 +13,16 @@ function setup-swapfile -d "Set swapfile size"
     end
 
 
-
 	sudo swapoff /swapfile
 	sudo rm /swapfile
 	sudo fallocate -l $swapsize /swapfile
-
 	# Если fallocate не работает:
 	# sudo dd if=/dev/zero of=/swapfile bs=1M count=16384
-
 	sudo chmod 600 /swapfile
 	sudo mkswap /swapfile
 	sudo swapon /swapfile
 
-    echo "Размер swapfile изменён на $swapsize"
     free -h
+    echo "Размер swapfile изменён на $swapsize"
 end
 
