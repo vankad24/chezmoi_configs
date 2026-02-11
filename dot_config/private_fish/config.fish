@@ -15,6 +15,7 @@ if status is-interactive
 
 	abbr -a sai sudo apt install
 	abbr -a g git
+	abbr -a gi 'git init'
     abbr -a ga 'git add'
     abbr -a gc 'git commit -m'
     abbr -a gs 'git status'

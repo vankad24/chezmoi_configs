@@ -5,6 +5,8 @@ function install-all -d "Install all packages"
 
     _confirm_run "Настроить fish?" "setup-fish"
 
+    _confirm_run "Настроить swapfile?" "setup-swapfile"
+
     _confirm_run "Выбрать пакетный менеджер?" "set-package-manager-var"
 
     _confirm_run "Установить избранные пакеты?" "install-default-packages"
