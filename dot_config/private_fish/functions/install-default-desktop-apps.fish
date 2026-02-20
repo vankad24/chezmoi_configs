@@ -68,6 +68,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 # io.github.jeffshee.Hidamari
 # org.kde.krita
 
+    flatpak override --user --filesystem=home ru.yandex.Browser
 
 end
 
