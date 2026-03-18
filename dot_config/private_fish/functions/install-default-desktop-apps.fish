@@ -36,9 +36,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-    # Включить доступ к курсорам
-    flatpak override --user --filesystem=~/.icons:ro
-    flatpak override --user --filesystem=~/.local/share/icons:ro
+    # Включить доступ к папкам
+#     flatpak override --user --filesystem=~/.icons:ro
+#     flatpak override --user --filesystem=~/.local/share/icons:ro
+    flatpak override --user --filesystem=home
+
 
 #     flatpak remote-ls flatpak-ru
 #     wget https://cdn.flatpak.ru/repo/main/flatpak.ru.gpg
@@ -68,7 +70,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 # io.github.jeffshee.Hidamari
 # org.kde.krita
 
-    flatpak override --user --filesystem=home ru.yandex.Browser
+#     flatpak override --user --filesystem=home ru.yandex.Browser
 
 end
 
