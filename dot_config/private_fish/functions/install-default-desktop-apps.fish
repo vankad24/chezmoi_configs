@@ -17,6 +17,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
             curl -s https://repo.waydro.id | sudo bash
             sudo apt install pulseeffects waydroid -y
+            # todo steam, vlc
 
         case pacman
             if not type -q flatpak
@@ -48,11 +49,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 #     rm flatpak.ru.gpg*
 #     flatpak remote-modify --prio 100 flatpak-ru
 
-    flatpak install flathub -y --or-update com.github.tchx84.Flatseal \
+    flatpak install flathub -y --or-update \
+                com.github.tchx84.Flatseal \
                 io.github.giantpinkrobots.flatsweep \
                 io.github.flattool.Warehouse \
-                com.heroicgameslauncher.hgl \
-                com.valvesoftware.Steam \
+#                 com.heroicgameslauncher.hgl \
                 com.usebottles.bottles \
                 com.obsproject.Studio \
                 io.github.shiftey.Desktop \
@@ -62,6 +63,7 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
                 com.moonlight_stream.Moonlight \
                 ru.yandex.Browser
 
+#                 com.valvesoftware.Steam \
 # com.github.unrud.VideoDownloader \
 # to.bnt.sendworm
 # io.missioncenter.MissionCenter
