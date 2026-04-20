@@ -17,7 +17,6 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
             curl -s https://repo.waydro.id | sudo bash
             sudo apt install pulseeffects waydroid -y
-            # todo steam, vlc
 
         case pacman
             if not type -q flatpak
@@ -37,11 +36,9 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-    # Включить доступ к папкам
-#     flatpak override --user --filesystem=~/.icons:ro
-#     flatpak override --user --filesystem=~/.local/share/icons:ro
-    flatpak override --user --filesystem=home
-
+    # Включить доступ к курсорам
+    flatpak override --user --filesystem=~/.icons:ro
+    flatpak override --user --filesystem=~/.local/share/icons:ro
 
 #     flatpak remote-ls flatpak-ru
 #     wget https://cdn.flatpak.ru/repo/main/flatpak.ru.gpg
@@ -49,11 +46,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 #     rm flatpak.ru.gpg*
 #     flatpak remote-modify --prio 100 flatpak-ru
 
-    flatpak install flathub -y --or-update \
-                com.github.tchx84.Flatseal \
+    flatpak install flathub -y --or-update com.github.tchx84.Flatseal \
                 io.github.giantpinkrobots.flatsweep \
                 io.github.flattool.Warehouse \
-#                 com.heroicgameslauncher.hgl \
+                com.heroicgameslauncher.hgl \
+                com.valvesoftware.Steam \
                 com.usebottles.bottles \
                 com.obsproject.Studio \
                 io.github.shiftey.Desktop \
@@ -63,7 +60,6 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
                 com.moonlight_stream.Moonlight \
                 ru.yandex.Browser
 
-#                 com.valvesoftware.Steam \
 # com.github.unrud.VideoDownloader \
 # to.bnt.sendworm
 # io.missioncenter.MissionCenter
@@ -72,7 +68,6 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 # io.github.jeffshee.Hidamari
 # org.kde.krita
 
-#     flatpak override --user --filesystem=home ru.yandex.Browser
 
 end
 
