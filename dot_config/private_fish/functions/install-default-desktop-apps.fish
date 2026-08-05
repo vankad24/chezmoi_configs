@@ -36,9 +36,11 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
 
     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-    # Включить доступ к курсорам
-    flatpak override --user --filesystem=~/.icons:ro
-    flatpak override --user --filesystem=~/.local/share/icons:ro
+    # Включить доступ к папкам
+    #     flatpak override --user --filesystem=~/.icons:ro
+    #     flatpak override --user --filesystem=~/.local/share/icons:ro
+    flatpak override --user --filesystem=home
+
 
 #     flatpak remote-ls flatpak-ru
 #     wget https://cdn.flatpak.ru/repo/main/flatpak.ru.gpg
@@ -50,15 +52,15 @@ function install-default-desktop-apps -d "Install my favorite desktop apps"
                 io.github.giantpinkrobots.flatsweep \
                 io.github.flattool.Warehouse \
                 com.heroicgameslauncher.hgl \
-                com.valvesoftware.Steam \
                 com.usebottles.bottles \
                 com.obsproject.Studio \
                 io.github.shiftey.Desktop \
                 com.wps.Office \
                 com.github.PintaProject.Pinta \
                 dev.lizardbyte.app.Sunshine \
-                com.moonlight_stream.Moonlight \
-                ru.yandex.Browser
+                com.moonlight_stream.Moonlight
+                # ru.yandex.Browser
+                # com.valvesoftware.Steam \
 
 # com.github.unrud.VideoDownloader \
 # to.bnt.sendworm
