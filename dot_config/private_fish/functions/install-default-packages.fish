@@ -1,11 +1,6 @@
 function install-default-packages -d "Install my favorite packages"
     switch $PACKAGE_MANAGER
         case apt
-            # настройка зеркала
-            backup /etc/apt/sources.list
-            sudo sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirror.yandex.ru/ubuntu/|g' /etc/apt/sources.list
-            sudo sed -i 's|http://security.ubuntu.com/ubuntu|http://mirror.yandex.ru/ubuntu|g' /etc/apt/sources.list
-
             # добавление репозиториев
             #todo fastfetch
 

@@ -9,6 +9,10 @@ function install-all -d "Install all packages"
 
     _confirm_run "Выбрать пакетный менеджер?" "set-package-manager-var"
 
+    if test "$PACKAGE_MANAGER" = "apt"
+        _confirm_run "Настроить зеркала для apt?" "setup-apt-mirror"
+    end
+
     _confirm_run "Установить избранные пакеты?" "install-default-packages"
 
     _confirm_run "Установить избранные пакеты c GitHub releases?" "install-github-packages"
