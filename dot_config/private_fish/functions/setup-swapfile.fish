@@ -5,13 +5,13 @@ function setup-swapfile -d "Set swapfile size"
     set swapsize (_confirm_run "Установить для swapfile размер $default_size?" "echo $default_size")
 
     if test -z "$swapsize"
-        read -l -P "Введите размер swapfile: " swapsize
+        read -P "Введите размер swapfile: " swapsize
         if test -z "$swapsize"
             echo "Cancelled."
             return 1
         end
     end
-
+    echo "Выбран размер $swapsize"
 
 	sudo swapoff /swapfile
 	sudo rm /swapfile
