@@ -28,6 +28,6 @@ if ! command -v chezmoi >/dev/null 2>&1; then
     sudo chmod +x /usr/local/bin/chezmoi
 fi
 
-echo Устанавливаю конфиги с gitlab
+echo Устанавливаю конфиги с репозитория
 chezmoi init --apply https://github.com/vankad24/chezmoi_configs.git
 
