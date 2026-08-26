@@ -20,19 +20,26 @@ function install-default-packages -d "Install my favorite packages"
                 openjdk17 \
                 py3-pip py3-virtualenv python3-dev pipx \
                 lm_sensors sysbench \
-                openssh openssh-server sshpass
+                openssh openssh-server sshpass \
+                fastfetch
         case '*'
             _error_package_manager_var_not_set
             return 1
     end
 
+    # Настройка docker
+    sudo usermod -aG docker $USER
+
+    # Настройка редактора по умолчанию
     set -Ux VISUAL micro
     set -Ux EDITOR micro
 
+    # Настройка git
     git config --global user.name "Molo4ko"
     git config --global user.email vankad24@mail.ru
     git config --global init.defaultBranch main
 
+    # Настройка pipx
     pipx ensurepath
 #     pipx install install-release
 
