@@ -29,5 +29,5 @@ if ! command -v chezmoi >/dev/null 2>&1; then
 fi
 
 echo Устанавливаю конфиги с gitlab
-chezmoi init --apply https://gitlab.com/Molo4ko24/my_configs.git
+chezmoi init --apply https://github.com/vankad24/chezmoi_configs.git
 
