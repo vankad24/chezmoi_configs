@@ -16,7 +16,7 @@ function install-default-packages -d "Install my favorite packages"
         case apk
             sudo apk add --no-cache \
                 curl ca-certificates git micro tmux \
-                docker fish htop ncdu \
+                docker docker-cli-compose fish htop ncdu \
                 openjdk17 \
                 py3-pip py3-virtualenv python3-dev pipx \
                 lm_sensors sysbench \
