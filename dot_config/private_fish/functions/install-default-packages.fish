@@ -28,6 +28,7 @@ function install-default-packages -d "Install my favorite packages"
     end
 
     # Настройка docker
+    sudo groupadd docker 2>/dev/null
     sudo usermod -aG docker $USER
 
     # Настройка редактора по умолчанию
