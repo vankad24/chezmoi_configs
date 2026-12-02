@@ -7,6 +7,8 @@ function install-all -d "Install all packages"
 
     _confirm_run "Настроить swapfile?" "setup-swapfile"
 
+    _confirm_run "Настроить cron?" "setup-cron"
+
     _confirm_run "Выбрать пакетный менеджер?" "set-package-manager-var"
 
     if test "$PACKAGE_MANAGER" = "apt"
