@@ -4,7 +4,7 @@ function setup-cron -d "Setup periodic cron folders in /opt/cron-scripts"
 # Требуется fish >= 3.0. Скрипт запускается так: fish setup-cron.fish
 # Поддерживаются: Debian/Ubuntu, RHEL/CentOS/Fedora/Alma/Rocky, Alpine,
 # openSUSE/Arch (cron.d-схема)
-#
+
 
 set -g BASE_DIR /opt/cron-scripts
 set -g DIRS onreboot 1min 5min 15min hourly daily weekly monthly
@@ -21,10 +21,8 @@ end
 
 function die
     printf '\033[1;31m[x]\033[0m %s\n' (string join ' ' -- $argv) >&2
-    exit 1
+    return 1
 end
-
-test (id -u) -eq 0; or die "Запустите скрипт от root (sudo)."
 
 # ---------------------------------------------------------------------------
 # 0. Определение дистрибутива
@@ -56,17 +54,17 @@ end
 # install_pkg <apt-пакет> <rpm-пакет>
 function install_pkg
     if command -v apt-get >/dev/null 2>&1
-        apt-get update -qq; and apt-get install -y $argv[1]
+        sudo apt-get update -qq; and sudo apt-get install -y $argv[1]
     else if command -v dnf >/dev/null 2>&1
-        dnf install -y $argv[2]
+        sudo dnf install -y $argv[2]
     else if command -v yum >/dev/null 2>&1
-        yum install -y $argv[2]
+        sudo yum install -y $argv[2]
     else if command -v zypper >/dev/null 2>&1
-        zypper --non-interactive install cron
+        sudo zypper --non-interactive install cron
     else if command -v pacman >/dev/null 2>&1
-        pacman -Sy --noconfirm cronie
+        sudo pacman -Sy --noconfirm cronie
     else if command -v apk >/dev/null 2>&1
-        apk add --no-cache busybox
+        sudo apk add --no-cache busybox
     else
         return 1
     end
@@ -113,10 +111,10 @@ test $found_any -eq 1; or warn "Стандартные пути конфигур
 # ---------------------------------------------------------------------------
 log "Создаю каталоги в $BASE_DIR"
 for d in $DIRS
-    mkdir -p "$BASE_DIR/$d"; or die "Не удалось создать $BASE_DIR/$d"
-    chmod 755 "$BASE_DIR/$d"
+    sudo mkdir -p "$BASE_DIR/$d"; or die "Не удалось создать $BASE_DIR/$d"
+    sudo chmod 755 "$BASE_DIR/$d"
 end
-chmod 755 $BASE_DIR
+sudo chmod 755 $BASE_DIR
 
 # ---------------------------------------------------------------------------
 # 3-5. Формирование crontab и добавление (идемпотентно)
@@ -150,22 +148,24 @@ end
 
 if test "$MODE" = alpine
     set -g TARGET /etc/crontabs/root
-    mkdir -p /etc/crontabs
-    touch $TARGET
-    if grep -qF -- "$MARK_BEGIN" $TARGET
+    sudo mkdir -p /etc/crontabs
+    sudo touch $TARGET
+    # /etc/crontabs/root имеет права 600, читать его тоже нужно через sudo
+    if sudo grep -qF -- "$MARK_BEGIN" $TARGET
         log "Записи уже есть в $TARGET — пропускаю."
     else
         # Дописываем в конец, чтобы не затереть штатные записи (periodic и т.д.)
+        # Перенаправление >> выполняется от текущего пользователя, поэтому sudo tee -a
         begin
             echo
             gen_entries ""
-        end >>$TARGET
-        chmod 600 $TARGET
+        end | sudo tee -a $TARGET >/dev/null
+        sudo chmod 600 $TARGET
         log "Записи добавлены в $TARGET"
     end
 else
     set -g TARGET /etc/cron.d/my-cron-scripts # имя без точек — требование Debian
-    mkdir -p /etc/cron.d
+    sudo mkdir -p /etc/cron.d
     if test -f $TARGET; and grep -qF -- "$MARK_BEGIN" $TARGET
         log "Записи уже есть в $TARGET — пропускаю."
     else
@@ -174,9 +174,9 @@ else
             echo "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
             echo
             gen_entries "root "
-        end >$TARGET
-        chmod 644 $TARGET
-        chown root:root $TARGET 2>/dev/null; or true
+        end | sudo tee $TARGET >/dev/null
+        sudo chmod 644 $TARGET
+        sudo chown root:root $TARGET 2>/dev/null; or true
         log "Файл создан: $TARGET"
     end
 end
@@ -195,12 +195,12 @@ if command -v systemctl >/dev/null 2>&1; and test -d /run/systemd/system
     end
     test -n "$svc"; or set svc cron
     log "systemctl enable --now $svc"
-    systemctl enable --now $svc; or die "Не удалось включить службу $svc"
-    systemctl restart $svc; or true
+    sudo systemctl enable --now $svc; or die "Не удалось включить службу $svc"
+    sudo systemctl restart $svc; or true
 else if command -v rc-service >/dev/null 2>&1
     log "OpenRC: запускаю crond"
-    rc-update add crond default; or true
-    rc-service crond start 2>/dev/null; or rc-service crond restart; or true
+    sudo rc-update add crond default; or true
+    sudo rc-service crond start 2>/dev/null; or sudo rc-service crond restart; or true
 else
     warn "Ни systemctl, ни rc-service не найдены — запустите cron вручную: $CRON_BIN"
 end
