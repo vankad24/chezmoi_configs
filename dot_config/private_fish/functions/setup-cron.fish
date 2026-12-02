@@ -1,5 +1,5 @@
-#!/usr/bin/env fish
-#
+function setup-cron -d "Setup periodic cron folders in /opt/cron-scripts"
+
 # setup-cron.fish — настройка cron + run-parts и каталогов /opt/cron-scripts
 # Требуется fish >= 3.0. Скрипт запускается так: fish setup-cron.fish
 # Поддерживаются: Debian/Ubuntu, RHEL/CentOS/Fedora/Alma/Rocky, Alpine,
@@ -209,3 +209,5 @@ end
 log "Готово. Кладите исполняемые скрипты (chmod +x) в подкаталоги $BASE_DIR/*"
 echo "    Важно: run-parts на Debian/Ubuntu игнорирует файлы с точкой в имени (например, backup.sh) —"
 echo "    называйте скрипты так: backup, 10-cleanup, update_db"
+
+end
